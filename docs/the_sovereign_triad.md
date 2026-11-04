@@ -33,13 +33,13 @@ This note documents the design contract of an air-gapped, local-first legal assi
 2. **`krusch-law` (Statutory Graph & Verifier)**: Models statutory hierarchy, preemption relationships, and assertion grounding.
 3. **`krusch-context-mcp` (Working Memory)**: Governs project state, episodic lessons, and tool dispatching.
 
-We do not claim to "replace probabilistic guessing with verifiable intelligence." Rather, **we bound guessing to explicit propositions, enforce mechanical validation before semantic evaluation, and refuse claims when governing authority is absent.**
+I do not claim to "replace probabilistic guessing with verifiable intelligence." Rather, **I bound guessing to explicit propositions, enforce mechanical validation before semantic evaluation, and refuse claims when governing authority is absent.**
 
 ---
 
 ## 1. What Is Implemented vs. What Is Planned
 
-To maintain technical integrity, we explicitly distinguish between active code running in continuous integration and architectural roadmap:
+To maintain technical integrity, I explicitly distinguish between active code running in continuous integration and architectural roadmap:
 
 | Component | Status | Implementation Details |
 | :--- | :---: | :--- |
@@ -118,7 +118,7 @@ Each statutory node in `krusch-law` is modeled with deterministic relationship e
 
 ## 3. Two-Pass Grounding Verification: Mechanical Gate vs. Proposition Entailment
 
-The dominant legal RAG failure mode in production is **misgrounding**: citing an authentic, active statutory section for a legal proposition that the statute does not support. This accounts for our **70.0% divergence baseline**.
+The dominant legal RAG failure mode in production is **misgrounding**: citing an authentic, active statutory section for a legal proposition that the statute does not support. This accounts for my **70.0% divergence baseline**.
 
 Asking the drafting LLM to grade its own output produces self-reinforcing hallucinations. Verification must be decoupled into two distinct passes:
 

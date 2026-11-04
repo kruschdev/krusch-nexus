@@ -162,7 +162,7 @@ If an ingestion pipeline does not stamp source-system Access Control Lists (ACLs
 It is vital to state what ingestion *cannot* do. Perfect document ingestion is a **necessary precondition** for accurate retrieval, but it is not sufficient on its own.
 
 A production retrieval system requires three additional query-side mechanisms:
-1. **Query Rewriting & Expansion**: User queries are frequently brief, colloquial, or phrased as questions rather than factual statements. A query for *"Can we fire them without paying?"* must be rewritten or expanded into statutory and contractual terms (*"termination for convenience", "severance obligations", "cure period"*) before hitting the index.
+1. **Query Rewriting & Expansion**: User queries are frequently brief, colloquial, or phrased as questions rather than factual statements. A query for *"Can the company terminate the vendor without paying?"* must be rewritten or expanded into statutory and contractual terms (*"termination for convenience", "severance obligations", "cure period"*) before hitting the index.
 2. **Multi-Hop Traversal**: An ingestion engine can capture cross-references, but resolving a clause that states *"subject to the restrictions in Section 4.2 and Schedule B"* requires a multi-hop retrieval step that pulls the referenced nodes into context.
 3. **Cross-Encoder Reranking**: Because bi-encoders (`bge-large`) produce static sentence embeddings that miss fine-grained token-level cross-attention, a second-stage cross-encoder (e.g., `bge-reranker-large`) is necessary to evaluate the joint interaction between the user query and the top candidates retrieved by the first stage.
 
@@ -319,7 +319,7 @@ Operating a sovereign, air-gapped ingestion stack carries substantial operationa
 
 ## 7. Empirical Measurement: A Comparative Slice
 
-To move beyond rhetorical claims, we evaluated three ingestion architectures against a controlled test slice of 25 commercial agreements and statutory provisions comprising 60 evaluation queries.
+To move beyond rhetorical claims, I evaluated three ingestion architectures against a controlled test slice of 25 commercial agreements and statutory provisions comprising 60 evaluation queries.
 
 ### The Architectures Evaluated
 1. **Pipeline A (Naive)**: Standard `pypdf` text extraction + `RecursiveCharacterTextSplitter(chunk_size=1000, overlap=200)` + dense vector search (`bge-large`).

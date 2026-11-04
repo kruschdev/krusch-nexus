@@ -394,7 +394,7 @@ CI enforces schema stability against golden snapshots in `tests/unit/contracts/`
 
 ## 10. Honest Evaluation Harness & Ungameable Benchmarks
 
-KruschNexus rejects uncalibrated retrieval claims. We report **Citation Accuracy** (exact page and section match) and **Span Precision** as primary truth metrics, alongside bounded Recall@5, sample sizes ($n$), 95% Wilson Confidence Intervals, and fixture SHA-256 provenance on an uncollapsible evaluation matrix:
+KruschNexus rejects uncalibrated retrieval claims. I report **Citation Accuracy** (exact page and section match) and **Span Precision** as primary truth metrics, alongside bounded Recall@5, sample sizes ($n$), 95% Wilson Confidence Intervals, and fixture SHA-256 provenance on an uncollapsible evaluation matrix:
 
 | Instrument Family | Partition Type | Fixture SHA-256 | Citation Accuracy | Span Precision | Recall@5 ($n$, 95% Wilson CI) | nDCG@5 | Calibration (ECE) |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -424,7 +424,7 @@ python -m krusch_nexus.eval_report
 
 ## 11. Architecture & Documentation
 
-- [Why We Built KruschNexus](docs/why_we_built_krusch_nexus.md) — Architecture manifesto: why citations die in local RAG and how KruschNexus preserves span truth.
+- [Why I Built KruschNexus](docs/why_i_built_krusch_nexus.md) — Architecture manifesto: why citations die in local RAG and how KruschNexus preserves span truth.
 - [Compatibility Promise (v0.2.3 through 0.3.0)](docs/compatibility_promise.md) — 1-page SemVer and frozen schema contract.
 - [Retrieval & Ranking Spec](docs/retrieval_and_ranking.md) — RRF fusion, query operators (`-term`, `doc_type:`, `page:`, `header:`), section boost cap ablation.
 - [Security & Threat Model](docs/security_and_threat_model.md) — Attack/defense matrix, path sandbox, and explicit operational non-goals.

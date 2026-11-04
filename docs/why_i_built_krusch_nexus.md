@@ -1,6 +1,6 @@
-# Citations Die in Local RAG: Why We Built KruschNexus and What It's For
+# Citations Die in Local RAG: Why I Built KruschNexus and What It's For
 
-> **Subtitle**: Ingestion destroys locator fidelity; this is the spine we built to keep page and span coordinates intact.  
+> **Subtitle**: Ingestion destroys locator fidelity; this is the spine I built to keep page and span coordinates intact.  
 > **Author**: Kevin Ruschman  
 > **Date**: September 2026  
 > **Repository**: [github.com/kruschdev/krusch-nexus](https://github.com/kruschdev/krusch-nexus)  
@@ -10,11 +10,11 @@
 
 ## Scope and Limits
 
-> This is how citations break in local RAG, what KruschNexus does about it at ingest/retrieval time, and what we can actually prove on a small legal-document harness.
+> This is how citations break in local RAG, what KruschNexus does about it at ingest/retrieval time, and what I can actually prove on a small legal-document harness.
 
 - **What is proven:** Locator round-trip invariance (character offsets slice the raw file bit-for-bit), 7 parser family benchmarks (100% Citation Accuracy, 96.2% Span Precision, 100% Recall@5 on held-out messy docs), Poppler TSV line-level bounding box aggregation, streaming binder chunk generation ($O(1)$ memory on 100+ pages), clerk rubber stamp and fax header segmentation, two-column reading order resolution, tracked-changes redline isolation, cell-level table grids, borderless column gutter alignment, page truth coordinate fidelity (`pdf_page` vs `printed_page`), layout-aware block model, fail-closed empty returns below similarity threshold ($< 0.45$), 4-stage retrieval ablation, parent-exhibit lineage tracking, and cross-workspace isolation across 174 targeted automated tests (587 fleet-wide).
 - **What is designed but not broadly measured:** Arbitrary low-DPI phone camera scans and multi-column footnote disambiguation.
-- **What this system does not claim:** We do not claim that a downstream language model will not misread or misinterpret a correctly retrieved span. Downstream generation honesty remains the consumer's responsibility.
+- **What this system does not claim:** I do not claim that a downstream language model will not misread or misinterpret a correctly retrieved span. Downstream generation honesty remains the consumer's responsibility.
 
 ---
 
@@ -70,7 +70,7 @@ Here is the actual serialized JSON emitted by KruschNexus (v0.2.5) for the query
 ```
 
 ### Step 4: The Round-Trip Check
-We verify this contract directly in [`tests/unit/test_span_locator.py`](../tests/unit/test_span_locator.py):
+I verify this contract directly in [`tests/unit/test_span_locator.py`](../tests/unit/test_span_locator.py):
 ```python
 # Round-trip verification:
 # Extract page text from parser:
@@ -100,8 +100,8 @@ Three specific defects in standard RAG pipelines destroy locator fidelity:
 
 "Zero-hallucination citations" bundles three distinct technical claims that must be separated:
 
-1. **Provenance fidelity (Our Product Promise):** The text snippet retrieved really is that exact text, on that physical page, at those bounding box coordinates on disk. We test and guarantee this.
-2. **Retrieval quality (Measured & Incomplete):** The most relevant span was ranked first in the top-k results. We measure this empirically across test fixtures, but make no universal claims across unseen corpora.
+1. **Provenance fidelity (My Product Promise):** The text snippet retrieved really is that exact text, on that physical page, at those bounding box coordinates on disk. I test and guarantee this.
+2. **Retrieval quality (Measured & Incomplete):** The most relevant span was ranked first in the top-k results. I measure this empirically across test fixtures, but make no universal claims across unseen corpora.
 3. **Generation honesty (Consumer Responsibility):** A downstream language model will not misread, embellish, or fabricate facts from a valid span. This belongs strictly to the consumer's prompt and LLM layer.
 
 | Architecture Layer | LangChain Splitter + pgvector Cosine | KruschNexus (v0.2.5) |
@@ -111,7 +111,7 @@ Three specific defects in standard RAG pipelines destroy locator fidelity:
 | **Low Relevance Behavior** | Returns top-k nearest neighbors regardless of cosine distance | **Fail-Closed**: Returns empty list `[]` below similarity floor ($0.45$) |
 | **Schema Stability** | Ad-hoc JSON dicts drifting between commits | **1-Page Frozen SemVer Contract** verified by CI golden schema tests |
 
-In version 0.2.0, we stripped our internal chat interface and LangGraph experimental loops. Removing the conversational layer preserved KruschNexus as a stable, testable ingestion utility that other agents consume via Python SDK or FastMCP.
+In version 0.2.0, I stripped the internal chat interface and LangGraph experimental loops. Removing the conversational layer preserved KruschNexus as a stable, testable ingestion utility that other agents consume via Python SDK or FastMCP.
 
 ---
 
@@ -119,7 +119,7 @@ In version 0.2.0, we stripped our internal chat interface and LangGraph experime
 
 PDF parsing in KruschNexus relies on Poppler utilities with specific flags:
 
-- **Poppler TSV Extraction**: We run `pdftotext -tsv` to extract line containers (level 4) and individual words with point bounding boxes (level 5). Word boxes are aggregated into line-level bounding boxes `[left, top, width, height]`.
+- **Poppler TSV Extraction**: The parser runs `pdftotext -tsv` to extract line containers (level 4) and individual words with point bounding boxes (level 5). Word boxes are aggregated into line-level bounding boxes `[left, top, width, height]`.
 - **Two-Column Order Detection**: Text coordinates are analyzed for horizontal bimodal clustering. When a page splits into two distinct clusters with at least 3 lines per side and a separation margin > 80 points, lines are sorted **Column 1 top-to-bottom**, followed by **Column 2 top-to-bottom**.
 - **First-Class Noise Classification**: Legal Bates stamps (`PLAINTIFF_0001234`), clerk filing stamps (`FILED BY COURT`), fax banners, and repeating headers are categorized into typed `ContentBlock` objects. They are preserved in the page metadata for UI highlighting, but **dropped from the chunk embedding body** so they cannot distort dense similarity.
 
@@ -151,7 +151,7 @@ nexus search '"commercial office space" -warehouse doc_type:authority page:1' --
 
 ## 6. Evaluation & Residual Failure Modes
 
-We run evaluation across three explicit test suites:
+I run evaluation across three explicit test suites:
 
 - [`tests/eval/test_eval_regression.py`](../tests/eval/test_eval_regression.py): 60 queries locked against 6 frozen fixtures.
 - [`tests/eval/test_eval_heldout.py`](../tests/eval/test_eval_heldout.py): 26 queries across 7 parser families on messy documents without retuning boosts.
@@ -170,7 +170,7 @@ We run evaluation across three explicit test suites:
 | **`tabular_csv`** | Pricing matrices, structured row-and-column locators, `vendor_matrix.csv` | 1 | **100.0%** | **100.0%** | **100.0%** |
 | **Overall Held-Out Benchmark** | **All 7 Parser Families (Signed SHA-256 Manifest)** | **26** | **100.0%** | **96.2%** | **100.0%** |
 
-### Residual Failure Modes: What We Still Fail On
+### Residual Failure Modes: What KruschNexus Still Fails On
 
 | Failure Mode | Concrete Example | Current Mitigation | Still Broken When |
 |---|---|---|---|
@@ -226,7 +226,7 @@ For CI pipelines, `nexus doctor --json` emits unformatted machine JSON with a si
 
 ---
 
-## 10. Frontiers: What We Have Resolved & What We Will Measure Next
+## 10. Frontiers: What I Have Resolved & What I Will Measure Next
 
 KruschNexus v0.2.5 establishes a reproducible spine on a rigorous harness. Recent verification milestones include:
 
@@ -239,7 +239,7 @@ KruschNexus v0.2.5 establishes a reproducible spine on a rigorous harness. Recen
 - **Resolved — Authority Pack Cartridge Forge & Span Grounding:** Added `nexus export-pack` to compile ingested statutory codes and commercial contracts directly into certified, schema-compliant Authority Packs with deterministic token budgets (<2,500 tokens), span-grounded numeric slots, and preemption DAG hierarchies (`tests/test_invariants.py`, `tests/unit/test_pack_exporter.py`).
 - **Resolved — Legal Hold Preservation Gating:** Added immutable legal hold gating preventing deletion, mutation, or purging of documents under active hold (HTTP 423 Locked) with append-only cryptographic audit trail integrity (`tests/unit/test_nexus_properties.py`).
 
-Our active evaluation frontiers remain:
+My active evaluation frontiers remain:
 
 1. **Lineage Version Diffing:** Quantifying retrieval accuracy across 10+ successive revisions of the same agreement.
 2. **Multi-Column Footnote Disambiguation:** Resolving floating footer references that span across two-column split margins.
