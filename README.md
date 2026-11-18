@@ -65,6 +65,14 @@ nexus doctor
 
 ## 4. Five-Command Happy Path
 
+### Agent-Assisted Setup
+
+Ask your coding agent (Claude Code, Codex, Cursor, Windsurf, or Antigravity):
+
+```text
+Read https://raw.githubusercontent.com/kruschdev/krusch-nexus/main/INSTALL.md and set up krusch-nexus on this machine.
+```
+
 ```bash
 # 1. Start core services (PostgreSQL/pgvector + FastAPI + worker + MCP)
 docker compose up -d
