@@ -108,6 +108,29 @@ class TestNexusProperties:
         )
         assert del_ok is True
 
+    def test_purge_workspace_aborts_if_audit_record_fails(self, tmp_path, monkeypatch):
+        """Regression (Jean BUG-01): purge_workspace must abort and preserve the workspace if OperatorAudit fails."""
+        from krusch_nexus import client as client_mod
+
+        doc_file = tmp_path / "audit_gate.txt"
+        doc_file.write_text("Audit Gate Protected Workspace Document.")
+        self.client.ingest(str(doc_file), workspace="AuditGateWS", doc_type=DocType.AUTHORITY)
+
+        def fail_audit(*args, **kwargs):
+            raise RuntimeError("simulated audit table failure")
+
+        monkeypatch.setattr(client_mod, "OperatorAudit", fail_audit)
+
+        with pytest.raises(RuntimeError, match="simulated audit table failure"):
+            self.client.purge_workspace(
+                "AuditGateWS",
+                confirmation_token="CONFIRM_PURGE_AuditGateWS",
+                operator_token="secret_prop_token_123"
+            )
+
+        ws_names = [w.name for w in self.client.list_workspaces()]
+        assert "AuditGateWS" in ws_names
+
     def test_legal_hold_http_423_locked_gating(self, tmp_path):
         """Property: All API mutations against legal-held entities return HTTP 423 Locked."""
         doc_file = tmp_path / "subpoena_target.txt"

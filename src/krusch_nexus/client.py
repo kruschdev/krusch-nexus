@@ -987,8 +987,11 @@ class NexusClient:
                     details=json.dumps({"workspace": ws_name})
                 )
                 db.add(audit)
+                db.flush()
             except Exception as ae:
-                logger.warning(f"Could not queue OperatorAudit record: {ae}")
+                db.rollback()
+                logger.error(f"Aborting purge_workspace for '{ws_name}': failed to record OperatorAudit: {ae}")
+                raise
 
             db.delete(ws)
             db.commit()
